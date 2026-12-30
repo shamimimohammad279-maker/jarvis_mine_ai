@@ -148,6 +148,64 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .btn{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-size:13px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* === effects === */
+.logo{position:relative;overflow:hidden}
+.logo::after{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.6),transparent 42%);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg.a .body{animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chip,.newbtn,.send,.btn,.sidefoot button,.clip{position:relative;overflow:hidden;transition:transform .12s ease,background .15s,border-color .15s,color .15s}
+.chip:active,.newbtn:active,.send:active,.btn:active,.clip:active{transform:scale(.96)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.sheet{animation:pop .24s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.overlay{backdrop-filter:blur(3px);animation:fadeIn .18s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.streaming{white-space:pre-wrap}
+.streaming::after{content:"\258D";color:var(--dim);animation:bl 1s steps(2) infinite;margin-inline-start:2px}
+.copybtn{opacity:0;border:1px solid var(--line);background:var(--bg);color:var(--dim);border-radius:7px;font:inherit;font-size:10px;padding:2px 8px;cursor:pointer;margin-top:8px;transition:.15s}
+.msg.a:hover .copybtn{opacity:1}
+.copybtn:hover{color:var(--txt);border-color:var(--dim)}
+/* === files === */
+.attaches{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.attaches:empty{display:none}
+.att{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:11px;color:var(--dim);background:var(--bg);max-width:210px;animation:fadeUp .2s ease both}
+.att img{width:22px;height:22px;border-radius:5px;object-fit:cover;flex:none}
+.att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att b{cursor:pointer;font-weight:400;font-size:15px;line-height:1;padding:0 2px}
+.att b:hover{color:var(--txt)}
+.clip{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--dim);cursor:pointer;flex:none;display:grid;place-items:center}
+.clip:hover{color:var(--txt);background:var(--bubble)}
+.bubblefiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bubblefiles img{max-width:180px;max-height:180px;border-radius:10px;display:block}
+.bfile{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.tobottom{position:absolute;inset-inline-end:20px;bottom:104px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--txt);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.tobottom.on{opacity:1;pointer-events:auto}
+
+/* === theme === */
+html[data-theme="light"]{--bg:#ffffff;--side:#f9f9f9;--txt:#0d0d0d;--dim:#6e6e6e;--line:#e6e6e6;--bubble:#f4f4f4;--code:#f6f6f6;--accent:#0d0d0d;--on-accent:#ffffff;--link:#2563eb}
+html[data-theme="dark"]{--bg:#212121;--side:#171717;--txt:#ececec;--dim:#a0a0a0;--line:#333333;--bubble:#303030;--code:#2a2a2a;--accent:#ececec;--on-accent:#111111;--link:#7aa7ff}
+/* === search === */
+.search{position:relative;margin:0 10px 8px}
+.search input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit;font-size:12px;padding:8px 10px;padding-inline-start:30px;outline:0}
+.search input:focus{border-color:var(--dim)}
+.search svg{position:absolute;inset-inline-start:9px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.thread .tt{flex:1;min-width:0}
+.thread .tt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thread .tt small{display:block;color:var(--dim);font-size:10px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* === top actions === */
+.iconbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;display:grid;place-items:center;flex:none;transition:.15s}
+.iconbtn:hover{color:var(--txt);border-color:var(--dim)}
+/* === voice === */
+.mic.rec{color:#e5484d;background:var(--bubble);animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.35)}50%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts .copybtn{margin-top:0}
+@media (hover:none){.copybtn{opacity:.75}}
+/* === settings select === */
+.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit;font-size:13px;padding:9px 11px;outline:0}
 </style>
 </head>
 <body>
@@ -158,9 +216,11 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
       <div><b>جارویس</b><small>دستیار هوش مصنوعی</small></div>
     </div>
     <button class="newbtn" id="newChat">گفتگوی جدید</button>
+    <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="search" placeholder="جستجو در گفتگوها…" aria-label="جستجو"></div>
     <div class="threads" id="threads"></div>
     <div class="sidefoot">
       <button id="installBtn" style="display:none">نصب اپ روی گوشی</button>
+      <button id="themeBtn" style="margin-top:6px">تم: خودکار</button>
       <button id="openSettings" style="margin-top:6px">تنظیمات</button>
     </div>
   </aside>
@@ -170,17 +230,25 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
     <header class="top">
       <button class="menu" id="menuBtn" aria-label="منو">☰</button>
       <h1 id="title">جارویس</h1>
+      <button class="iconbtn" id="exportBtn" title="خروجی گفتگو" aria-label="خروجی گفتگو"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></button>
     </header>
     <div class="chat" id="chat"><div class="wrap" id="wrap"></div></div>
     <div class="composer">
       <div class="cwrap">
+        <div class="attaches" id="attaches"></div>
         <div class="box">
+          <button class="clip mic" id="mic" aria-label="ضبط صدا" title="ضبط صدا"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg></button>
+          <button class="clip" id="clip" aria-label="افزودن فایل" title="افزودن فایل">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
           <textarea id="input" rows="1" placeholder="پیامی بنویس…"></textarea>
           <button class="send" id="send" disabled aria-label="ارسال">↑</button>
         </div>
-        <div class="hint">رایگانه و کلید API نمی‌خواد. گفتگوها فقط روی همین گوشی می‌مونه.</div>
+        <input type="file" id="fileInput" multiple hidden accept="image/*,.txt,.md,.json,.csv,.js,.html,.css,.py,.log">
+        <div class="hint">رایگانه و کلید API نمی‌خواد. عکس و فایل هم می‌تونی بفرستی. گفتگوها فقط روی همین گوشی می‌مونه.</div>
       </div>
     </div>
+    <button class="tobottom" id="tobottom" aria-label="برو به آخر">↓</button>
   </main>
 </div>
 
@@ -194,7 +262,12 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
       <div class="note">خالی بذاری، از سرویس رایگان پیش‌فرض استفاده می‌شه.</div>
     </div>
     <div class="field">
-      <label>نام مدل</label>
+      <label>مدل‌های رایگان OpenRouter</label>
+      <select id="sPick"><option value="">انتخاب از لیست…</option></select>
+      <div class="note">اگه آدرس پایه خالی باشه، با انتخاب از این لیست خودش روی OpenRouter تنظیم می‌شه.</div>
+    </div>
+    <div class="field">
+      <label>نام مدل (دستی)</label>
       <input id="sModel" dir="ltr" placeholder="gpt-4o-mini">
     </div>
     <div class="field">
@@ -234,6 +307,7 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
 
   var wrap=$("#wrap"),chat=$("#chat"),input=$("#input"),sendBtn=$("#send"),
       titleEl=$("#title"),side=$("#side"),toastEl=$("#toast");
+  var pending=[];
 
   function toast(m){toastEl.textContent=m;toastEl.classList.add("on");
     clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.classList.remove("on")},2200)}
@@ -247,16 +321,39 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
 
   function renderThreads(){
     var box=$("#threads");box.innerHTML="";
-    threads.forEach(function(t){
+    var list=threads.filter(function(t){
+      if(!q)return true;
+      if(String(t.title||"").toLowerCase().indexOf(q)>-1)return true;
+      return (t.messages||[]).some(function(m){return String(m.content||"").toLowerCase().indexOf(q)>-1});
+    });
+    if(!list.length&&q){
+      var e=document.createElement("div");e.className="thread";e.style.cursor="default";e.textContent="چیزی پیدا نشد";
+      box.appendChild(e);return;
+    }
+    list.forEach(function(t){
       var d=document.createElement("div");
       d.className="thread"+(t.id===activeId?" on":"");
+      var tt=document.createElement("div");tt.className="tt";
       var s=document.createElement("span");s.textContent=t.title;
-      var x=document.createElement("i");x.textContent="×";x.title="حذف";
+      tt.appendChild(s);
+      if(q){
+        var hit=(t.messages||[]).filter(function(m){return String(m.content||"").toLowerCase().indexOf(q)>-1})[0];
+        if(hit){
+          var c=String(hit.content||""),i=c.toLowerCase().indexOf(q);
+          var snip=c.slice(Math.max(0,i-18),i+q.length+30).replace(/\s+/g," ");
+          var sm=document.createElement("small");sm.textContent=snip;tt.appendChild(sm);
+        }
+      }
+      var x=document.createElement("i");x.textContent="\u00D7";x.title="حذف";
       x.onclick=function(e){e.stopPropagation();
         threads=threads.filter(function(o){return o.id!==t.id});
         if(activeId===t.id)activeId=threads.length?threads[0].id:null;
         save(LS_T,threads);renderThreads();renderChat();};
-      d.appendChild(s);d.appendChild(x);
+      d.appendChild(tt);d.appendChild(x);
+      d.title="دابل‌کلیک برای تغییر نام";
+      d.ondblclick=function(e){e.stopPropagation();
+        var nm=prompt("نام گفتگو:",t.title);
+        if(nm&&nm.trim()){t.title=nm.trim().slice(0,60);save(LS_T,threads);renderThreads();if(t.id===activeId)titleEl.textContent=t.title}};
       d.onclick=function(){activeId=t.id;renderThreads();renderChat();side.classList.remove("on")};
       box.appendChild(d);
     });
@@ -313,19 +410,43 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
       });
       return;
     }
-    t.messages.forEach(function(m){wrap.appendChild(bubble(m.role,m.content))});
+    t.messages.forEach(function(m){wrap.appendChild(bubble(m.role,m.content,m.files))});
     chat.scrollTop=chat.scrollHeight;
   }
 
-  function bubble(role,text){
+  function bubble(role,text,files){
     var d=document.createElement("div");
     d.className="msg "+(role==="user"?"u":"a");
     if(role==="user"){
-      var b=document.createElement("div");b.className="bubble";b.textContent=text;
+      var b=document.createElement("div");b.className="bubble";
+      if(text){var tx=document.createElement("div");tx.textContent=text;b.appendChild(tx)}
+      if(files&&files.length){
+        var fl=document.createElement("div");fl.className="bubblefiles";
+        files.forEach(function(f){
+          if(f.img){var im=document.createElement("img");im.src=f.data;im.alt=f.name;fl.appendChild(im)}
+          else{var c=document.createElement("span");c.className="bfile";c.textContent="فایل: "+f.name;fl.appendChild(c)}
+        });
+        b.appendChild(fl);
+      }
       d.appendChild(b);
     }else{
       var av=document.createElement("div");av.className="av";av.textContent="J";
       var bd=document.createElement("div");bd.className="body";bd.innerHTML=md(text);
+      var acts=document.createElement("div");acts.className="acts";
+      var cp=document.createElement("button");cp.className="copybtn";cp.textContent="کپی";
+      cp.onclick=function(){
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){cp.textContent="کپی شد";setTimeout(function(){cp.textContent="کپی"},1500)});
+        }
+      };
+      var sp=document.createElement("button");sp.className="copybtn";sp.textContent="بخوان";
+      sp.onclick=function(){
+        if(!("speechSynthesis" in window)){toast("مرورگرت پخش صدا رو پشتیبانی نمی‌کنه");return}
+        if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+        var u=new SpeechSynthesisUtterance(text);u.lang="fa-IR";speechSynthesis.speak(u);
+      };
+      acts.appendChild(cp);acts.appendChild(sp);
+      bd.appendChild(acts);
       d.appendChild(av);d.appendChild(bd);
     }
     return d;
@@ -369,7 +490,10 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
     })
     .catch(function(e){
       var prompt=msgs.map(function(m){
-        return m.role==="system"?m.content:(m.role==="user"?"کاربر: ":"جارویس: ")+m.content;
+        var c=typeof m.content==="string"?m.content:m.content.map(function(p){
+          return p.type==="text"?p.text:"[تصویر پیوست]";
+        }).join(" ");
+        return m.role==="system"?c:(m.role==="user"?"کاربر: ":"جارویس: ")+c;
       }).join("\n");
       return fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai")
         .then(function(r){if(!r.ok)throw e;return r.text()})
@@ -377,13 +501,40 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
     });
   }
 
+  function toApi(m){
+    if(!m.files||!m.files.length)return {role:m.role,content:m.content||""};
+    var parts=[];
+    if(m.content)parts.push({type:"text",text:m.content});
+    m.files.forEach(function(f){
+      if(f.img)parts.push({type:"image_url",image_url:{url:f.data}});
+      else parts.push({type:"text",text:"\n\n[فایل: "+f.name+"]\n"+String(f.data).slice(0,8000)});
+    });
+    return {role:m.role,content:parts};
+  }
+
+  function typeOut(el,text){
+    return new Promise(function(res){
+      var n=text.length,i=0,chunk=Math.max(2,Math.round(n/140));
+      el.classList.add("streaming");
+      (function tick(){
+        i=Math.min(n,i+chunk);
+        el.textContent=text.slice(0,i);
+        chat.scrollTop=chat.scrollHeight;
+        if(i<n)setTimeout(tick,14);
+        else{el.classList.remove("streaming");el.innerHTML=md(text);res()}
+      })();
+    });
+  }
+
   function send(){
     var text=input.value.trim();
-    if(!text||busy)return;
+    if((!text&&!pending.length)||busy)return;
     var t=active();
     if(!t){t={id:uid(),title:"گفتگوی جدید",messages:[]};threads.unshift(t);activeId=t.id}
-    if(!t.messages.length){t.title=text.slice(0,40);renderThreads()}
-    t.messages.push({role:"user",content:text});
+    var files=pending.slice();
+    pending=[];renderAtt();
+    if(!t.messages.length){t.title=(text||files[0].name).slice(0,40);renderThreads()}
+    t.messages.push({role:"user",content:text,files:files});
     save(LS_T,threads);
     input.value="";autoGrow();sendBtn.disabled=true;
     renderChat();
@@ -394,29 +545,77 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
     wrap.appendChild(holder);chat.scrollTop=chat.scrollHeight;
     var bodyEl=holder.querySelector(".body");
 
-    var msgs=[{role:"system",content:settings.system||SYS}].concat(t.messages.slice(-20).map(function(m){
-      return {role:m.role,content:m.content};
-    }));
+    var msgs=[{role:"system",content:settings.system||SYS}].concat(t.messages.slice(-20).map(toApi));
 
     ask(msgs).then(function(ans){
-      bodyEl.innerHTML=md(ans);
-      t.messages.push({role:"assistant",content:ans});
-      save(LS_T,threads);
+      return typeOut(bodyEl,ans).then(function(){
+        t.messages.push({role:"assistant",content:ans});
+        save(LS_T,threads);
+      });
     }).catch(function(err){
       bodyEl.innerHTML='<span class="err">'+esc(String(err.message||err))+'</span><button class="retry">تلاش دوباره</button>';
       var rb=bodyEl.querySelector(".retry");
       if(rb)rb.onclick=function(){
         holder.remove();
         t.messages.pop();save(LS_T,threads);
-        input.value=text;autoGrow();sendBtn.disabled=false;send();
+        input.value=text;pending=files.slice();renderAtt();autoGrow();syncSend();send();
       };
     }).then(function(){
-      busy=false;sendBtn.disabled=!input.value.trim();chat.scrollTop=chat.scrollHeight;
+      busy=false;syncSend();chat.scrollTop=chat.scrollHeight;
     });
   }
 
+  /* ---------- files ---------- */
+  function renderAtt(){
+    var box=$("#attaches");box.innerHTML="";
+    pending.forEach(function(f,i){
+      var d=document.createElement("div");d.className="att";
+      if(f.img){var im=document.createElement("img");im.src=f.data;d.appendChild(im)}
+      var sp=document.createElement("span");sp.textContent=f.name;d.appendChild(sp);
+      var x=document.createElement("b");x.textContent="\u00D7";x.title="حذف";
+      x.onclick=function(){pending.splice(i,1);renderAtt();syncSend()};
+      d.appendChild(x);box.appendChild(d);
+    });
+  }
+  function syncSend(){sendBtn.disabled=((!input.value.trim()&&!pending.length)||busy)}
+  function addFiles(list){
+    Array.prototype.forEach.call(list,function(f){
+      if(f.size>2*1024*1024){toast("«"+f.name+"» بیشتر از ۲ مگابایته");return}
+      var img=/^image\//.test(f.type);
+      var r=new FileReader();
+      r.onload=function(){
+        pending.push({name:f.name,img:img,data:String(r.result)});
+        renderAtt();syncSend();
+      };
+      if(img)r.readAsDataURL(f);else r.readAsText(f);
+    });
+  }
+  $("#clip").onclick=function(){$("#fileInput").click()};
+  $("#fileInput").onchange=function(e){addFiles(e.target.files);e.target.value=""};
+  input.addEventListener("paste",function(e){
+    var items=e.clipboardData&&e.clipboardData.files;
+    if(items&&items.length){e.preventDefault();addFiles(items)}
+  });
+
+  /* ---------- effects ---------- */
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".chip,.newbtn,.send,.btn,.sidefoot button,.clip"):null;
+    if(!b)return;
+    var r=b.getBoundingClientRect(),sz=Math.max(r.width,r.height);
+    var sp=document.createElement("span");sp.className="ripple";
+    sp.style.width=sp.style.height=sz+"px";
+    sp.style.left=(e.clientX-r.left-sz/2)+"px";
+    sp.style.top=(e.clientY-r.top-sz/2)+"px";
+    b.appendChild(sp);setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},560);
+  });
+  chat.addEventListener("scroll",function(){
+    var near=chat.scrollHeight-chat.scrollTop-chat.clientHeight<140;
+    $("#tobottom").classList.toggle("on",!near);
+  });
+  $("#tobottom").onclick=function(){chat.scrollTo({top:chat.scrollHeight,behavior:"smooth"})};
+
   input.addEventListener("input",function(){
-    autoGrow();sendBtn.disabled=!input.value.trim()||busy;
+    autoGrow();syncSend();
   });
   input.addEventListener("keydown",function(e){
     if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}
@@ -447,6 +646,7 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
   function openSet(){
     $("#sBase").value=settings.baseUrl;$("#sModel").value=settings.model;
     $("#sKey").value=settings.apiKey;$("#sSys").value=settings.system||SYS;
+    $("#sPick").value=settings.model||"";
     $("#overlay").classList.add("on");
   }
   $("#openSettings").onclick=function(){openSet();side.classList.remove("on")};
@@ -460,7 +660,95 @@ textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(
     save(LS_S,settings);$("#overlay").classList.remove("on");toast("ذخیره شد");
   };
 
-  renderThreads();renderChat();autoGrow();
+  /* ---------- theme ---------- */
+  var LS_THEME="jarvis.theme.v1";
+  var theme=load(LS_THEME,"auto");
+  function themeName(v){return v==="auto"?"خودکار":v==="dark"?"تیره":"روشن"}
+  function applyTheme(){
+    if(theme==="auto")document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme",theme);
+    var b=$("#themeBtn");if(b)b.textContent="تم: "+themeName(theme);
+  }
+  $("#themeBtn").onclick=function(){
+    theme=theme==="auto"?"light":theme==="light"?"dark":"auto";
+    save(LS_THEME,theme);applyTheme();toast("تم: "+themeName(theme));
+  };
+  applyTheme();
+
+  /* ---------- search ---------- */
+  var q="";
+  $("#search").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();renderThreads()});
+
+  /* ---------- voice input ---------- */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("#mic").style.display="none"}
+  else{
+    var rec=null,recOn=false;
+    $("#mic").onclick=function(){
+      if(recOn&&rec){try{rec.stop()}catch(e){}return}
+      rec=new SR();rec.lang="fa-IR";rec.interimResults=true;rec.continuous=false;
+      var base=input.value;
+      rec.onstart=function(){recOn=true;$("#mic").classList.add("rec");toast("گوش می‌دم…")};
+      rec.onresult=function(e){
+        var txt="";
+        for(var i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;
+        input.value=(base?base+" ":"")+txt;autoGrow();syncSend();
+      };
+      rec.onerror=function(){toast("ضبط صدا نشد، دوباره امتحان کن")};
+      rec.onend=function(){recOn=false;$("#mic").classList.remove("rec")};
+      try{rec.start()}catch(err){toast("ضبط صدا شروع نشد")}
+    };
+  }
+
+  /* ---------- export ---------- */
+  $("#exportBtn").onclick=function(){
+    var t=active();
+    if(!t||!t.messages.length){toast("گفتگویی برای خروجی نیست");return}
+    var out="# "+t.title+"\n\n";
+    t.messages.forEach(function(m){
+      out+=(m.role==="user"?"**کاربر:** ":"**جارویس:** ")+(m.content||"")+"\n\n";
+    });
+    var blob=new Blob([out],{type:"text/markdown;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download=(t.title||"jarvis").replace(/[\\/:*?"<>|]/g,"-")+".md";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+    toast("خروجی گرفته شد");
+  };
+
+  /* ---------- free models ---------- */
+  var FREE_MODELS=[
+    {id:"z-ai/glm-5.3:free",name:"GLM 5.3 (رایگان، متن)"},
+    {id:"prime-intellect/intellect-4:free",name:"INTELLECT-4 (رایگان، متن)"},
+    {id:"nvidia/nemotron-3.5-super-vl:free",name:"Nemotron 3.5 Super VL (رایگان، تصویر)"},
+    {id:"particle-ai/particle-1:free",name:"Particle-1 (رایگان، تصویر)"},
+    {id:"nvidia/nemotron-3.5-lightning:free",name:"Nemotron 3.5 Lightning (رایگان)"},
+    {id:"recursive/flint-v1.1:free",name:"Flint 1.1 (رایگان)"},
+    {id:"scaledown/toolcall:free",name:"ScaleDown Toolcall (رایگان)"},
+    {id:"liquid/lfm-3-1.7b:free",name:"LFM3 1.7B (رایگان، سبک)"}
+  ];
+  (function(){
+    var sel=$("#sPick");
+    FREE_MODELS.forEach(function(m){
+      var o=document.createElement("option");o.value=m.id;o.textContent=m.name;sel.appendChild(o);
+    });
+    sel.onchange=function(){
+      if(!sel.value)return;
+      $("#sModel").value=sel.value;
+      if(!$("#sBase").value.trim())$("#sBase").value="https://openrouter.ai/api/v1";
+    };
+  })();
+
+  (function(){
+    var m=$("#sModel"),p=$("#sPick");
+    if(!m||!p)return;
+    m.addEventListener("input",function(){
+      var hit=FREE_MODELS.filter(function(x){return x.id===m.value.trim()})[0];
+      p.value=hit?hit.id:"";
+    });
+  })();
+
+  renderThreads();renderChat();autoGrow();renderAtt();syncSend();
 })();
 </script>
 </body>
