@@ -1,4 +1,4 @@
-const CACHE = "jarvis-v5";
+const CACHE = "jarvis-v7";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -14,14 +14,14 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => {
       const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put("index.html", copy)).catch(() => {});
+      caches.open(CACHE).then((c) => c.put("index.html", copy));
       return res;
     }).catch(() => caches.match("index.html")));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
     const copy = res.clone();
-    caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+    caches.open(CACHE).then((c) => c.put(req, copy));
     return res;
-  }).catch(() => caches.match("index.html"))));
+  })));
 });
